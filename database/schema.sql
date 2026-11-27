@@ -88,6 +88,14 @@ VALUES
  'Nouvelle ville Ali Mendjeli, Constantine, Algeria',
  100);
 
+ ALTER TABLE conference_info
+ADD latitude DECIMAL(9,6),
+ADD longitude DECIMAL(9,6);
+
+UPDATE conference_info
+SET latitude = 36.2478441, longitude = 6.5697359
+WHERE id = 1;
+
 
 
 
