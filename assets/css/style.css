@@ -1,0 +1,27 @@
+/* Temporary plain styling. Your real design comes later. */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.site-header nav {
+    padding: 1rem;
+    border-bottom: 1px solid #ccc;
+}
+
+.site-header nav a {
+    margin-right: 1rem;
+}
+
+main {
+    padding: 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.site-footer {
+    padding: 1rem;
+    border-top: 1px solid #ccc;
+    text-align: center;
+}

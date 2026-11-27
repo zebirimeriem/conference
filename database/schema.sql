@@ -65,6 +65,29 @@ SELECT talks.title, speakers.full_name, talks.start_time, talks.room
 FROM talks
 JOIN speakers ON talks.speaker_id = speakers.id;
 
+CREATE TABLE conference_info (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    theme VARCHAR(200),
+    description TEXT,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    venue_name VARCHAR(150),
+    address VARCHAR(255),
+    capacity INT NOT NULL DEFAULT 100
+);
+
+INSERT INTO conference_info
+(title, theme, description, start_date, end_date, venue_name, address, capacity)
+VALUES
+('International Conference on Technology and Security 2027',
+ 'Building a safe digital future',
+ 'Two days of talks, discussions and meetings about cybersecurity, artificial intelligence and modern web development. Students, professionals and academics are welcome.',
+ '2027-01-15', '2027-01-16',
+ 'Université Abdelhamid Mehri Constantine 2',
+ 'Nouvelle ville Ali Mendjeli, Constantine, Algeria',
+ 100);
+
 
 
 
