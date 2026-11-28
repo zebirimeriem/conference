@@ -96,6 +96,39 @@ UPDATE conference_info
 SET latitude = 36.2478441, longitude = 6.5697359
 WHERE id = 1;
 
+ALTER TABLE conference_info
+ADD context TEXT,
+ADD objectives TEXT,
+ADD audience TEXT,
+ADD topics TEXT;
+
+UPDATE conference_info SET
+context = 'Digital technologies change quickly, and so do the threats that come with them. This conference brings together people who study, build and protect these technologies.',
+objectives = 'Share recent research and good practices
+Connect students, professionals and academics
+Raise awareness about digital security',
+audience = 'University students, IT professionals, researchers and teachers.',
+topics = 'Cybersecurity
+Artificial intelligence
+Databases and data analysis
+Embedded systems
+Web development'
+WHERE id = 1;
+
+CREATE TABLE team_members (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    role VARCHAR(100),
+    institution VARCHAR(150),
+    photo VARCHAR(255)
+);
+
+INSERT INTO team_members (full_name, role, institution) VALUES
+('Dr. Samir Belkacem', 'Conference Chair', 'University of Constantine 2'),
+('Dr. HoudaMansouri', 'Program Committee Chair', 'University of Constantine 2'),
+('Mr. Anis Rahmani', 'Logistics Coordinator', 'University of Constantine 2'),
+('Ms. Ines Ferhat', 'Communication Manager', 'University of Constantine 2');
+
 
 
 
