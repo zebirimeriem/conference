@@ -130,5 +130,30 @@ INSERT INTO team_members (full_name, role, institution) VALUES
 ('Ms. Ines Ferhat', 'Communication Manager', 'University of Constantine 2');
 
 
+ALTER TABLE participants
+ADD last_name VARCHAR(100) NOT NULL DEFAULT '' AFTER id,
+ADD first_name VARCHAR(100) NOT NULL DEFAULT '' AFTER last_name,
+ADD category ENUM('Student','Professional','Academic') NOT NULL DEFAULT 'Student',
+ADD status ENUM('pending','confirmed','rejected') NOT NULL DEFAULT 'pending',
+ADD certificate_path VARCHAR(255) NULL;
+
+UPDATE participants SET
+    first_name = SUBSTRING_INDEX(full_name, ' ', 1),
+    last_name  = SUBSTRING_INDEX(full_name, ' ', -1);
+
+ALTER TABLE participants DROP COLUMN full_name;
+
+UPDATE participants SET status = 'confirmed' WHERE id IN (1, 2, 3);
+UPDATE participants SET category = 'Professional' WHERE id = 4;
+UPDATE participants SET category = 'Academic' WHERE id = 5;
+
+CREATE TABLE registration_sessions (
+    participant_id INT NOT NULL,
+    talk_id INT NOT NULL,
+    PRIMARY KEY (participant_id, talk_id),
+    FOREIGN KEY (participant_id) REFERENCES participants(id) ON DELETE CASCADE,
+    FOREIGN KEY (talk_id) REFERENCES talks(id) ON DELETE CASCADE
+);
+
 
 

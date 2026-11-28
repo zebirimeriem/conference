@@ -208,3 +208,78 @@ section {
 .team-role {
     font-weight: bold;
 }
+
+/* ---------- Registration form ---------- */
+.places {
+    padding: 0.8rem 1rem;
+    background: #f4f4f4;
+    border-radius: 8px;
+}
+
+.notice {
+    padding: 1rem;
+    border: 1px solid #c00;
+    border-radius: 8px;
+    color: #900;
+}
+
+#register-form {
+    max-width: 600px;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.3rem;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group select {
+    width: 100%;
+    padding: 0.6rem;
+    font-size: 1rem;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+#certificate-group {
+    display: none;
+}
+
+fieldset.form-group {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.session-day {
+    font-weight: bold;
+    margin: 1rem 0 0.3rem;
+}
+
+.form-group label.session-option,
+.form-group label.terms-option {
+    font-weight: normal;
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
+.error {
+    display: block;
+    color: #c00;
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+}
+
+.btn-submit {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    cursor: pointer;
+}

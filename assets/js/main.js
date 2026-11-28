@@ -36,4 +36,105 @@ $(document).ready(function () {
         setInterval(updateCountdown, 1000);
     }
 
+    // Registration form
+    var $form = $('#register-form');
+
+    if ($form.length > 0) {
+
+        var $category  = $('#category');
+        var $certGroup = $('#certificate-group');
+        var $certInput = $('#certificate');
+
+        // Show the certificate field only for students
+        function toggleCertificate() {
+            if ($category.val() === 'Student') {
+                $certGroup.slideDown(200);
+                $certInput.prop('required', true);
+            } else {
+                $certGroup.slideUp(200);
+                $certInput.prop('required', false).val('');
+                $certGroup.find('.error').text('');
+            }
+        }
+
+        $category.on('change', toggleCertificate);
+        toggleCertificate();
+
+        // Write an error message under a field
+        function setError(field, message) {
+            $form.find('.error[data-for="' + field + '"]').text(message);
+        }
+
+        // Check the form when the visitor clicks Register
+        $form.on('submit', function (event) {
+            var valid = true;
+            $form.find('.error').text('');
+
+            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            var phonePattern = /^[0-9+ ]{8,15}$/;
+
+            if ($.trim($('#last_name').val()).length < 2) {
+                setError('last_name', 'Enter your last name (at least 2 letters).');
+                valid = false;
+            }
+
+            if ($.trim($('#first_name').val()).length < 2) {
+                setError('first_name', 'Enter your first name (at least 2 letters).');
+                valid = false;
+            }
+
+            if (!emailPattern.test($.trim($('#email').val()))) {
+                setError('email', 'Enter a valid email, like name@example.com.');
+                valid = false;
+            }
+
+            if (!phonePattern.test($.trim($('#phone').val()))) {
+                setError('phone', 'Enter 8 to 15 characters: digits, spaces or +.');
+                valid = false;
+            }
+
+            if ($.trim($('#institution').val()).length < 2) {
+                setError('institution', 'Enter your organization or institution.');
+                valid = false;
+            }
+
+            if ($category.val() === '') {
+                setError('category', 'Choose your category.');
+                valid = false;
+            }
+
+            if ($category.val() === 'Student') {
+                var file = $certInput[0].files[0];
+                var allowedTypes = ['application/pdf', 'image/jpeg', 'image/png'];
+
+                if (!file) {
+                    setError('certificate', 'Students must upload an enrollment certificate.');
+                    valid = false;
+                } else if (allowedTypes.indexOf(file.type) === -1) {
+                    setError('certificate', 'The file must be a PDF, JPG or PNG.');
+                    valid = false;
+                } else if (file.size > 2 * 1024 * 1024) {
+                    setError('certificate', 'The file is too big (maximum 2 MB).');
+                    valid = false;
+                }
+            }
+
+            if ($('input[name="sessions[]"]:checked').length === 0) {
+                setError('sessions', 'Choose at least one session.');
+                valid = false;
+            }
+
+            if (!$('#terms').is(':checked')) {
+                setError('terms', 'You must accept the terms.');
+                valid = false;
+            }
+
+            if (!valid) {
+                event.preventDefault();
+                var $firstError = $form.find('.error:not(:empty)').first();
+                $('html, body').animate({ scrollTop: $firstError.offset().top - 120 }, 300);
+            }
+        });
+    }
+
 });
