@@ -13,7 +13,7 @@ $faq = [
     ],
     [
         'question' => 'Do I need to bring a document?',
-        'answer'   => 'Students must upload an enrollment certificate when they register.'
+        'answer'   => 'Students may upload an enrollment certificate when they register, but its optional.'
     ],
     [
         'question' => 'How do I know my registration is accepted?',

@@ -283,3 +283,21 @@ fieldset.form-group {
     font-size: 1rem;
     cursor: pointer;
 }
+
+
+/* ---------- Registration result ---------- */
+.success-box {
+    padding: 1rem 1.5rem;
+    border: 1px solid #2e7d32;
+    border-radius: 8px;
+    background: #f1f8f1;
+    color: #1b5e20;
+}
+
+.error-box {
+    padding: 1rem 1.5rem;
+    border: 1px solid #c00;
+    border-radius: 8px;
+    background: #fdf2f2;
+    color: #900;
+}

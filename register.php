@@ -20,7 +20,14 @@ $currentDay = '';
     <strong>Places remaining:</strong> <?php echo $remaining; ?> of <?php echo $capacity; ?>
 </p>
 
-<?php if ($remaining <= 0): ?>
+<?php if (isset($_GET['success'])): ?>
+
+    <div class="success-box">
+        <h2>Thank you! Your registration was received.</h2>
+        <p>Its status is <strong>pending</strong>. The organizers will review it and confirm it.</p>
+    </div>
+
+<?php elseif ($remaining <= 0): ?>
 
     <p class="notice">Sorry, the conference is full. Registration is closed.</p>
 
@@ -72,7 +79,7 @@ $currentDay = '';
     </div>
 
     <div class="form-group" id="certificate-group">
-        <label for="certificate">Enrollment certificate (PDF, JPG or PNG, max 2 MB)</label>
+        <label for="certificate">Enrollment certificate (optional, PDF, JPG or PNG, max 2 MB)</label>
         <input type="file" id="certificate" name="certificate" accept=".pdf,.jpg,.jpeg,.png">
         <span class="error" data-for="certificate"></span>
     </div>

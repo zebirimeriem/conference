@@ -21,10 +21,10 @@ $(document).ready(function () {
             }
 
             var seconds = Math.floor(diff / 1000);
-            var days    = Math.floor(seconds / 86400);
-            var hours   = Math.floor((seconds % 86400) / 3600);
+            var days = Math.floor(seconds / 86400);
+            var hours = Math.floor((seconds % 86400) / 3600);
             var minutes = Math.floor((seconds % 3600) / 60);
-            var secs    = seconds % 60;
+            var secs = seconds % 60;
 
             $('#cd-days').text(days);
             $('#cd-hours').text(hours);
@@ -41,7 +41,7 @@ $(document).ready(function () {
 
     if ($form.length > 0) {
 
-        var $category  = $('#category');
+        var $category = $('#category');
         var $certGroup = $('#certificate-group');
         var $certInput = $('#certificate');
 
@@ -49,7 +49,7 @@ $(document).ready(function () {
         function toggleCertificate() {
             if ($category.val() === 'Student') {
                 $certGroup.slideDown(200);
-                $certInput.prop('required', true);
+
             } else {
                 $certGroup.slideUp(200);
                 $certInput.prop('required', false).val('');
@@ -107,13 +107,10 @@ $(document).ready(function () {
                 var file = $certInput[0].files[0];
                 var allowedTypes = ['application/pdf', 'image/jpeg', 'image/png'];
 
-                if (!file) {
-                    setError('certificate', 'Students must upload an enrollment certificate.');
-                    valid = false;
-                } else if (allowedTypes.indexOf(file.type) === -1) {
+                if (file && allowedTypes.indexOf(file.type) === -1) {
                     setError('certificate', 'The file must be a PDF, JPG or PNG.');
                     valid = false;
-                } else if (file.size > 2 * 1024 * 1024) {
+                } else if (file && file.size > 2 * 1024 * 1024) {
                     setError('certificate', 'The file is too big (maximum 2 MB).');
                     valid = false;
                 }
