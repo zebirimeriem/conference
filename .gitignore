@@ -1,2 +1,5 @@
 uploads/certificates/*
 !uploads/certificates/.gitkeep
+
+uploads/photos/*
+!uploads/photos/.gitkeep

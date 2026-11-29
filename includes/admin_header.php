@@ -13,6 +13,10 @@
     <nav>
         <?php if (is_admin_logged_in()): ?>
             <a href="index.php">Dashboard</a>
+            <a href="conference.php">Conference</a>
+            <a href="speakers.php">Speakers</a>
+            <a href="talks.php">Sessions</a>
+            <a href="team.php">Team</a>
             <a href="../index.php" target="_blank" rel="noopener">View site</a>
             <form action="logout.php" method="post" class="logout-form">
                 <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token()); ?>">
