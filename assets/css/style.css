@@ -301,3 +301,36 @@ fieldset.form-group {
     background: #fdf2f2;
     color: #900;
 }
+
+/* ---------- Contact ---------- */
+#contact-form {
+    max-width: 600px;
+}
+
+.form-group textarea {
+    width: 100%;
+    padding: 0.6rem;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+.char-count {
+    color: #666;
+}
+
+.hp-field {
+    position: absolute;
+    left: -9999px;
+}
+
+.social-links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}

@@ -1,5 +1,6 @@
 <?php
 require_once 'includes/db.php';
+require_once 'includes/functions.php';
 
 // 1. This page only accepts a form that was sent (POST)
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -7,14 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// 2. Small helper: remove spaces and HTML tags from a text
-function clean($value)
-{
-    if (!is_string($value)) {
-        return '';
-    }
-    return trim(strip_tags($value));
-}
+
 
 $errors = [];
 

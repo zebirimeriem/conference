@@ -21,10 +21,10 @@ $(document).ready(function () {
             }
 
             var seconds = Math.floor(diff / 1000);
-            var days = Math.floor(seconds / 86400);
-            var hours = Math.floor((seconds % 86400) / 3600);
+            var days    = Math.floor(seconds / 86400);
+            var hours   = Math.floor((seconds % 86400) / 3600);
             var minutes = Math.floor((seconds % 3600) / 60);
-            var secs = seconds % 60;
+            var secs    = seconds % 60;
 
             $('#cd-days').text(days);
             $('#cd-hours').text(hours);
@@ -41,18 +41,17 @@ $(document).ready(function () {
 
     if ($form.length > 0) {
 
-        var $category = $('#category');
+        var $category  = $('#category');
         var $certGroup = $('#certificate-group');
         var $certInput = $('#certificate');
 
-        // Show the certificate field only for students
+        // Show the certificate field only for students (it is optional)
         function toggleCertificate() {
             if ($category.val() === 'Student') {
                 $certGroup.slideDown(200);
-
             } else {
                 $certGroup.slideUp(200);
-                $certInput.prop('required', false).val('');
+                $certInput.val('');
                 $certGroup.find('.error').text('');
             }
         }
@@ -129,6 +128,62 @@ $(document).ready(function () {
             if (!valid) {
                 event.preventDefault();
                 var $firstError = $form.find('.error:not(:empty)').first();
+                $('html, body').animate({ scrollTop: $firstError.offset().top - 120 }, 300);
+            }
+        });
+    }
+
+    // Contact form
+    var $contactForm = $('#contact-form');
+
+    if ($contactForm.length > 0) {
+
+        var $message = $('#message');
+        var $count   = $('#message-count');
+
+        // Show how many characters were typed
+        function updateCount() {
+            $count.text($message.val().length + ' / 2000');
+        }
+
+        $message.on('input', updateCount);
+        updateCount();
+
+        // Write an error message under a field
+        function setContactError(field, text) {
+            $contactForm.find('.error[data-for="' + field + '"]').text(text);
+        }
+
+        // Check the form when the visitor clicks Send
+        $contactForm.on('submit', function (event) {
+            var valid = true;
+            $contactForm.find('.error').text('');
+
+            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if ($.trim($('#name').val()).length < 2) {
+                setContactError('name', 'Enter your name (at least 2 letters).');
+                valid = false;
+            }
+
+            if (!emailPattern.test($.trim($('#email').val()))) {
+                setContactError('email', 'Enter a valid email, like name@example.com.');
+                valid = false;
+            }
+
+            if ($.trim($('#subject').val()).length < 3) {
+                setContactError('subject', 'Enter a subject (at least 3 characters).');
+                valid = false;
+            }
+
+            if ($.trim($message.val()).length < 10) {
+                setContactError('message', 'Write a message (at least 10 characters).');
+                valid = false;
+            }
+
+            if (!valid) {
+                event.preventDefault();
+                var $firstError = $contactForm.find('.error:not(:empty)').first();
                 $('html, body').animate({ scrollTop: $firstError.offset().top - 120 }, 300);
             }
         });
