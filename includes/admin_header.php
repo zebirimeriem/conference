@@ -13,6 +13,7 @@
     <nav>
         <?php if (is_admin_logged_in()): ?>
             <a href="index.php">Dashboard</a>
+            <a href="registrations.php">Registrations</a>
             <a href="conference.php">Conference</a>
             <a href="speakers.php">Speakers</a>
             <a href="talks.php">Sessions</a>

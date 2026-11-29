@@ -1,5 +1,5 @@
 uploads/certificates/*
 !uploads/certificates/.gitkeep
-
+!uploads/certificates/.htaccess
 uploads/photos/*
 !uploads/photos/.gitkeep

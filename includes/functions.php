@@ -59,3 +59,62 @@ function delete_photo($path)
         unlink($full);
     }
 }
+
+
+// Delete a stored certificate file (only inside uploads/certificates)
+function delete_certificate($path)
+{
+    if (!$path || strpos($path, 'uploads/certificates/') !== 0 || strpos($path, '..') !== false) {
+        return;
+    }
+    $full = __DIR__ . '/../' . $path;
+    if (is_file($full)) {
+        unlink($full);
+    }
+}
+
+// Change the status of a registration. Returns true if it worked.
+// If it fails, $error contains the reason.
+function change_status($pdo, $id, $newStatus, &$error)
+{
+    $error = '';
+
+    if (!in_array($newStatus, ['pending', 'confirmed', 'rejected'], true)) {
+        $error = 'Invalid status.';
+        return false;
+    }
+
+    $pdo->beginTransaction();
+
+    // Lock the conference row so two organizers cannot take the last place together
+    $capacity = (int) $pdo->query('SELECT capacity FROM conference_info LIMIT 1 FOR UPDATE')->fetchColumn();
+
+    $find = $pdo->prepare('SELECT status FROM participants WHERE id = ? FOR UPDATE');
+    $find->execute([$id]);
+    $old = $find->fetchColumn();
+
+    if ($old === false) {
+        $pdo->rollBack();
+        $error = 'This registration does not exist.';
+        return false;
+    }
+
+    // A rejected person does not count. Bringing them back takes a place again.
+    if ($old === 'rejected' && $newStatus !== 'rejected') {
+        $taken = (int) $pdo->query(
+            "SELECT COUNT(*) FROM participants WHERE status IN ('pending', 'confirmed')"
+        )->fetchColumn();
+
+        if ($taken >= $capacity) {
+            $pdo->rollBack();
+            $error = 'No place is left, so this registration cannot be brought back.';
+            return false;
+        }
+    }
+
+    $update = $pdo->prepare('UPDATE participants SET status = ? WHERE id = ?');
+    $update->execute([$newStatus, $id]);
+    $pdo->commit();
+
+    return true;
+}

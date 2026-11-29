@@ -413,3 +413,57 @@ a.btn-submit {
     display: inline-block;
     text-decoration: none;
 }
+
+/* ---------- Registrations and dashboard ---------- */
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    margin: 1rem 0;
+}
+
+.filter-form input[type="text"],
+.filter-form select {
+    padding: 0.5rem;
+    font-size: 1rem;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.badge-pending   { background: #fff4d6; color: #8a6100; }
+.badge-confirmed { background: #dff3e1; color: #1b5e20; }
+.badge-rejected  { background: #fde0e0; color: #9a0000; }
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.stat {
+    flex: 1 1 150px;
+    padding: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #f9f9f9;
+}
+
+.stat-number {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
