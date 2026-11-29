@@ -165,4 +165,5 @@ CREATE TABLE messages_contact (
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
+ALTER TABLE admins CHANGE username email VARCHAR(150) NOT NULL;
 
