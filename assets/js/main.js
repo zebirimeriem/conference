@@ -1,4 +1,9 @@
 $(document).ready(function () {
+        // Mobile menu button
+    $('.nav-toggle').on('click', function () {
+        var open = $('.site-nav').toggleClass('open').hasClass('open');
+        $(this).attr('aria-expanded', open);
+    });
 
     // FAQ accordion: click a question to open or close its answer
     $('.faq-question').on('click', function () {

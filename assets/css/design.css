@@ -1,0 +1,301 @@
+/* =====================================================
+   DESIGN LAYER: loaded AFTER style.css, so it wins
+   ===================================================== */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+    --cream:  #F6F3EE;
+    --green:  #0A664B;
+    --orange: #FF6D24;
+    --lime:   #CDCD37;
+    --pink:   #F3CCE7;
+    --sky:    #B3D7E7;
+    --blue:   #1E88D8;
+    --ink:    #2A1B1B;
+
+    --font-display: 'Bungee', 'Arial Black', sans-serif;
+    --font-body:    'DM Sans', Arial, sans-serif;
+    --font-accent:  'Fraunces', Georgia, serif;
+
+    --line: 3px solid var(--ink);
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    margin: 0;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+/* normal pages keep a centered column; the Home goes full width */
+main.page { max-width: 1000px; margin: 0 auto; padding: 2rem 1.25rem; }
+main.home { max-width: none; padding: 0; }
+.container { max-width: 1000px; margin: 0 auto; padding: 2rem 1.25rem; }
+
+/* ---------- 3. Buttons ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .7rem 1.4rem;
+    background: var(--orange);
+    color: var(--ink);
+    border: var(--line);
+    border-radius: 999px;
+    font: 700 1rem var(--font-body);
+    text-decoration: none;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform .15s, box-shadow .15s;
+    cursor: pointer;
+}
+.btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--ink);
+}
+.btn-arrow {
+    display: inline-grid;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+}
+
+/* ---------- 4. Header ---------- */
+.site-header {
+    background: var(--cream);
+    border-bottom: var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+.header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: .8rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--green);
+    text-decoration: none;
+}
+.logo span { color: var(--orange); }
+
+.site-header .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    padding: 0;
+    border: 0;
+}
+.site-header .site-nav a {
+    margin: 0;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    position: relative;
+}
+.site-header .site-nav a:not(.nav-cta)::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 100%; height: 3px;
+    background: var(--orange);
+    border-radius: 3px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .2s;
+}
+.site-header .site-nav a:not(.nav-cta):hover::after { transform: scaleX(1); }
+
+.site-header .site-nav a.nav-cta {
+    background: var(--orange);
+    border: var(--line);
+    border-radius: 999px;
+    padding: .35rem 1.1rem;
+    box-shadow: 3px 3px 0 var(--ink);
+}
+
+.nav-toggle { display: none; }
+
+@media (max-width: 820px) {
+    .nav-toggle {
+        display: block;
+        background: none;
+        border: var(--line);
+        border-radius: 10px;
+        font-size: 1.3rem;
+        padding: .1rem .6rem;
+        cursor: pointer;
+    }
+    .site-header .site-nav {
+        display: none;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        background: var(--cream);
+        padding: 1rem 1.25rem 1.5rem;
+        border-bottom: var(--line);
+    }
+    .site-header .site-nav.open { display: flex; }
+}
+
+/* ---------- 5. Footer ---------- */
+.site-footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 2rem 1.25rem;
+    text-align: center;
+    border: 0;
+}
+
+
+/* ---------- 6. Hero ---------- */
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 3.5rem 1.25rem 5rem;
+    text-align: center;
+    margin-bottom: 0;
+}
+.hero-inner { position: relative; max-width: 1000px; margin: 0 auto; }
+
+.hero-tag {
+    display: inline-block;
+    background: var(--lime);
+    border: var(--line);
+    border-radius: 999px;
+    padding: .2rem .9rem;
+    font-weight: 700;
+    transform: rotate(-3deg);
+    box-shadow: 3px 3px 0 var(--ink);
+    margin-bottom: 1rem;
+}
+.hero-title {
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    color: var(--green);
+    margin: 0 0 .5rem;
+}
+.hero-theme {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-size: 1.2rem;
+    margin: 0 0 .4rem;
+}
+.hero-meta { font-weight: 700; margin: 0 0 1.5rem; }
+
+/* sparkles */
+.deco { position: absolute; width: 46px; height: 46px; animation: twinkle 3.5s ease-in-out infinite; }
+.deco-1 { top: 8%;  left: 6%;  color: var(--orange); }
+.deco-2 { top: 14%; right: 7%; width: 70px; height: 70px; color: var(--lime); animation-delay: 1s; }
+.deco-3 { top: 52%; left: 10%; width: 30px; height: 30px; color: var(--blue); animation-delay: 2s; }
+@keyframes twinkle {
+    0%, 100% { transform: scale(1) rotate(0); }
+    50%      { transform: scale(.8) rotate(12deg); }
+}
+
+/* countdown (#countdown.countdown beats the old #countdown rule) */
+#countdown.countdown { display: block; margin: 2.5rem auto 0; }
+.cd-big { display: inline-flex; align-items: flex-end; gap: 1rem; }
+.cd-days {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 18vw, 9rem);
+    line-height: 1;
+    color: var(--cream);
+    -webkit-text-stroke: 3px var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 6px 6px 0 var(--orange);
+}
+.cd-label {
+    font-family: var(--font-display);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    margin: .2rem 0 0;
+}
+.cd-small { font-weight: 700; margin: .2rem 0 0; }
+
+/* hourglass */
+.hourglass {
+    width: clamp(34px, 6vw, 54px);
+    height: auto;
+    margin-bottom: .8rem;
+    animation: hg-flip 7s infinite;
+}
+.sand {
+    fill: var(--orange);
+    transform-box: fill-box;
+    transform-origin: center bottom;
+}
+.sand-top    { animation: sand-down 7s linear infinite; }
+.sand-bottom { animation: sand-up   7s linear infinite; }
+@keyframes hg-flip   { 0%, 88% { transform: rotate(0); } 100% { transform: rotate(180deg); } }
+@keyframes sand-down { 0% { transform: scaleY(1); } 88%, 100% { transform: scaleY(0); } }
+@keyframes sand-up   { 0% { transform: scaleY(0); } 88%, 100% { transform: scaleY(1); } }
+
+/* day cards */
+.days {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-top: 3rem;
+}
+.day-card {
+    width: 160px;
+    background: var(--c);
+    border: var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 5px 5px 0 var(--ink);
+    animation: drop .9s cubic-bezier(.3, 1.5, .5, 1) both;
+    animation-delay: calc(var(--i) * .18s + .3s);
+    transition: translate .2s;
+}
+.day-card:nth-child(odd)  { --tilt: -3deg; }
+.day-card:nth-child(even) { --tilt: 2.5deg; }
+.day-card:hover           { translate: 0 -8px; }
+.day-card.is-active       { translate: 0 -14px; scale: 1.08; }
+
+.c-orange { --c: var(--orange); }
+.c-lime   { --c: var(--lime); }
+.c-pink   { --c: var(--pink); }
+.c-sky    { --c: var(--sky); }
+
+.day-name {
+    background: var(--ink);
+    color: var(--cream);
+    padding: .3rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-size: .85rem;
+}
+.day-body { padding: .8rem .5rem 1rem; display: flex; flex-direction: column; }
+.day-num   { font-family: var(--font-display); font-size: 3rem; line-height: 1; }
+.day-month { font-family: var(--font-accent); font-style: italic; }
+
+@keyframes drop {
+    0%   { transform: translateY(-120vh) rotate(calc(var(--tilt) * 4)); opacity: 0; }
+    100% { transform: rotate(var(--tilt)); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .day-card, .deco, .hourglass, .sand { animation: none; }
+}
