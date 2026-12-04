@@ -11,11 +11,69 @@ $(document).ready(function () {
         $(this).toggleClass('open');
     });
 
+    
+
+
+         // ---------- Pixel numbers: the big number is drawn with squares ----------
+    var DIGITS = {
+        '0': ['.###.', '#...#', '#..##', '#.#.#', '##..#', '#...#', '.###.'],
+        '1': ['..#..', '.##..', '..#..', '..#..', '..#..', '..#..', '.###.'],
+        '2': ['.###.', '#...#', '....#', '...#.', '..#..', '.#...', '#####'],
+        '3': ['.###.', '#...#', '....#', '..##.', '....#', '#...#', '.###.'],
+        '4': ['...#.', '..##.', '.#.#.', '#..#.', '#####', '...#.', '...#.'],
+        '5': ['#####', '#....', '####.', '....#', '....#', '#...#', '.###.'],
+        '6': ['..##.', '.#...', '#....', '####.', '#...#', '#...#', '.###.'],
+        '7': ['#####', '....#', '...#.', '..#..', '.#...', '.#...', '.#...'],
+        '8': ['.###.', '#...#', '#...#', '.###.', '#...#', '#...#', '.###.'],
+        '9': ['.###.', '#...#', '#...#', '.####', '....#', '...#.', '.##..']
+    };
+
+    function pixelNumber(value) {
+        var chars = String(value).split('');
+        var cells = [];
+
+        // every square of the 5x7 font becomes 2x2 small squares: bolder strokes
+        $.each(chars, function (i, ch) {
+            var rows = DIGITS[ch] || DIGITS['0'];
+            for (var y = 0; y < 7; y++) {
+                for (var x = 0; x < 5; x++) {
+                    if (rows[y].charAt(x) !== '#') { continue; }
+                    for (var sx = 0; sx < 2; sx++) {
+                        for (var sy = 0; sy < 2; sy++) {
+                            cells.push([(i * 6 + x) * 2 + sx, y * 2 + sy]);
+                        }
+                    }
+                }
+            }
+        });
+
+        var cols = chars.length * 12 - 2;
+
+        // one layer = the same squares drawn with an offset and a size change
+        function layer(dx, dy, grow, color) {
+            var out = '<g fill="' + color + '">';
+            $.each(cells, function (i, c) {
+                out += '<rect x="' + (c[0] + dx - grow) + '" y="' + (c[1] + dy - grow) +
+                       '" width="' + (1 + 2 * grow) + '" height="' + (1 + 2 * grow) + '"/>';
+            });
+            return out + '</g>';
+        }
+
+        return '<svg viewBox="-0.6 -0.6 ' + (cols + 2.6) + ' 16.8" shape-rendering="crispEdges">' +
+                layer(1.5, 1.5, 0.3, '#2A1B1B') +    // shadow outline
+                layer(1.5, 1.5, 0.02, '#FF6D24') +   // shadow color
+                layer(0, 0, 0.3, '#2A1B1B') +        // digit outline
+                layer(0, 0, 0.02, '#F6F3EE') +       // digit color
+                
+               '</svg>';
+    }
+
     // Countdown to the start of the conference
     var $countdown = $('#countdown');
 
     if ($countdown.length > 0) {
-        var target = new Date($countdown.data('start')).getTime();
+        var target   = new Date($countdown.data('start')).getTime();
+        var lastDays = -1;
 
         function updateCountdown() {
             var diff = target - Date.now();
@@ -31,7 +89,12 @@ $(document).ready(function () {
             var minutes = Math.floor((seconds % 3600) / 60);
             var secs    = seconds % 60;
 
-            $('#cd-days').text(days);
+            // redraw the big number only when the day count changes
+            if (days !== lastDays) {
+                $('#cd-days').html(pixelNumber(days)).attr('aria-label', days + ' days left');
+                lastDays = days;
+            }
+
             $('#cd-hours').text(hours);
             $('#cd-minutes').text(minutes);
             $('#cd-seconds').text(secs);
@@ -41,19 +104,22 @@ $(document).ready(function () {
         setInterval(updateCountdown, 1000);
     }
 
-
-        // Gallery strip: moves sideways, slows down when the mouse is over it
+    // Gallery strip: moves sideways, slows down when the mouse is over it
     var $marquee = $('.marquee');
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if ($marquee.length > 0 && !reduceMotion) {
         var $track      = $marquee.find('.marquee-track');
+        var $items      = $track.children();
         var normalSpeed = 70;   // pixels per second
         var slowSpeed   = 15;
         var speed       = normalSpeed;
         var targetSpeed = normalSpeed;
         var position    = 0;
         var lastTime    = null;
+
+        // the photos are in the track twice: this is the width of ONE set
+        var half = $items.eq($items.length / 2)[0].offsetLeft - $items.eq(0)[0].offsetLeft;
 
         $marquee.on('mouseenter', function () { targetSpeed = slowSpeed; });
         $marquee.on('mouseleave', function () { targetSpeed = normalSpeed; });
@@ -66,9 +132,6 @@ $(document).ready(function () {
             // ease toward the target speed instead of changing it suddenly
             speed += (targetSpeed - speed) * Math.min(delta * 5, 1);
 
-            // the track holds the photos twice: when the first half has
-            // left the screen, jump back by exactly half its width
-            var half = $track[0].scrollWidth / 2;
             position -= speed * delta;
             if (position <= -half) { position += half; }
 

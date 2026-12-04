@@ -9,7 +9,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@1,400&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/design.css">
@@ -27,9 +27,9 @@
             <a href="program.php">Program</a>
             <a href="speakers.php">Speakers</a>
             <a href="venue.php">Venue</a>
-            <a href="index.php#faq">FAQ</a>
+            <a href="faq.php">FAQ</a>
             <a href="contact.php">Contact</a>
-            <a class="nav-cta" href="register.php">Register</a>
+            <a class="btn btn-sm nav-cta" href="register.php"><span class="btn-edge"><span class="btn-face">Register <span>&rarr;</span></span></span></a>
         </nav>
     </div>
 </header>

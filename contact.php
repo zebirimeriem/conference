@@ -128,15 +128,7 @@ require 'includes/header.php';
 
 <section>
     <h2>Follow us</h2>
-    <ul class="social-links">
-        <?php foreach ($social as $link): ?>
-            <li>
-                <a href="<?php echo htmlspecialchars($link['url']); ?>" target="_blank" rel="noopener">
-                    <?php echo htmlspecialchars($link['name']); ?>
-                </a>
-            </li>
-        <?php endforeach; ?>
-    </ul>
+    
 </section>
 
 <?php require 'includes/footer.php'; ?>

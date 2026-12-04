@@ -528,3 +528,936 @@ main.home { max-width: none; padding: 0; }
     margin: .2rem 0 .5rem;
 }
 .person-inst { margin: 0; font-size: .9rem; }
+
+
+/* ---------- Star sizes (fix) ---------- */
+.star {
+    width: 80px;
+    height: 80px;
+}
+
+/* the star inside the title: about as tall as the letters */
+.star-title {
+    display: inline-block;
+    width: 1.1em;
+    height: 1.1em;
+    vertical-align: -0.1em;
+    color: var(--orange);
+}
+
+/* ---------- Sizes for the other drawings (fix) ---------- */
+
+/* the little + sparkles around the big number */
+.plus {
+    width: 28px;
+    height: 28px;
+    color: var(--orange);
+}
+
+/* the pixel hourglass */
+.hourglass {
+    width: 36px;
+    height: 44px;
+}
+
+/* the "Constantine" tag inside the title */
+.loc-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .35em;
+    padding: .3em .8em;
+    background: var(--lime);
+    border: 3px solid var(--ink);
+    color: var(--ink);
+    transform: rotate(-4deg);
+    vertical-align: middle;
+}
+.loc-tag svg {
+    width: .8em;
+    height: 1em;
+    fill: var(--ink);
+}
+
+/* ---------- Big countdown number size (fix) ---------- */
+.cd-days svg {
+    display: block;
+    height: 110px;   /* change this one number to make it bigger or smaller */
+    width: auto;
+}
+
+/* put the number, the sparkles and the hourglass on one line, centered */
+.cd-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* ---------- Countdown: bigger number, hourglass next to it ---------- */
+.cd-days svg {
+    height: 170px;      /* was 110px: change this number to resize the 42 */
+    width: auto;
+}
+
+.cd-stage {
+    gap: .5rem;
+    align-items: flex-end;   /* hourglass sits at the bottom right of the 42 */
+}
+
+/* hide the old "+" sparkles; we will replace them with pixel shapes */
+.plus {
+    display: none;
+}
+
+/* hourglass: bigger and in the site colors */
+.hourglass {
+    width: 48px;
+    height: 58px;
+}
+.hourglass .px-ink  { fill: var(--ink); }
+.hourglass .px-sand { fill: var(--orange); }
+
+
+/* ---------- Calendar: one joined strip ---------- */
+.calendar {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;      /* all cards sit on the same bottom line */
+    margin: 2.5rem auto 0;
+    max-width: 760px;
+}
+
+/* every card: a header row + a big number */
+.calendar .cal-day {
+    flex: 1;
+    min-width: 0;
+    margin-left: -3px;          /* overlap borders so the cards look joined */
+    background: var(--sky);
+    border: 3px solid var(--ink);
+    text-align: center;
+}
+.calendar .cal-day:first-child {
+    margin-left: 0;
+}
+
+/* the conference days: orange and taller than the others */
+.calendar .cal-day.is-main {
+    flex: 1.25;
+    background: var(--orange);
+    padding-top: 1.2rem;
+}
+
+/* header row: the day name */
+.calendar .cal-head {
+    padding: .35rem .2rem;
+    border-bottom: 3px solid var(--ink);
+    font-family: 'Silkscreen', monospace;
+    font-size: .9rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+.calendar .cal-head .abbr {
+    display: none;              /* short names are only for phones */
+}
+
+/* body: the big number */
+.calendar .cal-body {
+    padding: .6rem .2rem .8rem;
+}
+.calendar .cal-num {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 3rem;
+    line-height: 1;
+}
+.calendar .is-main .cal-num {
+    font-size: 3.6rem;
+}
+.calendar .cal-month,
+.calendar .cal-talks {
+    display: block;
+    font-family: 'Silkscreen', monospace;
+    font-size: .8rem;
+    text-transform: uppercase;
+}
+
+/* phones: short day names, smaller numbers */
+@media (max-width: 600px) {
+    .calendar .cal-head .full { display: none; }
+    .calendar .cal-head .abbr { display: inline; }
+    .calendar .cal-num { font-size: 2rem; }
+    .calendar .is-main .cal-num { font-size: 2.4rem; }
+}
+
+/* ---------- Calendar fix: main cards stick out above AND below ---------- */
+.calendar {
+    align-items: center;        /* was flex-end: now cards are centered on one line */
+}
+
+.calendar .cal-day.is-main {
+    padding: 1.3rem 0;          /* same space on top and bottom */
+}
+
+/* same number size as the others, like in your reference */
+.calendar .is-main .cal-num {
+    font-size: 3rem;
+}
+
+
+/* ---------- Pixel decorations around the countdown ---------- */
+.cd-stage {
+    position: relative;
+    width: fit-content;         /* the box hugs the 42 + hourglass, so shapes land correctly */
+    margin: 0 auto;
+}
+
+/* ::before and ::after are two invisible helper elements.
+   Each one is a single 8px square; box-shadow then copies that square
+   to other places: "x y 0 color" = move right x, down y, same size, this color. */
+
+/* scattered single squares */
+.cd-stage::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 8px;
+    height: 8px;
+    background: var(--ink);
+    pointer-events: none;
+    box-shadow:
+        -96px 24px 0 var(--ink),
+        -48px -16px 0 var(--orange),
+        -136px 112px 0 var(--green),
+        -64px 160px 0 var(--ink),
+        330px -8px 0 var(--ink),
+        400px 64px 0 var(--green),
+        360px 150px 0 var(--orange),
+        440px 120px 0 var(--ink),
+        130px -30px 0 var(--green),
+        250px 190px 0 var(--ink);
+}
+
+/* little pixel crosses (a square in the middle + 4 around it) */
+.cd-stage::after {
+    content: "";
+    position: absolute;
+    left: -110px;
+    top: 60px;
+    width: 8px;
+    height: 8px;
+    background: var(--orange);
+    pointer-events: none;
+    box-shadow:
+        -8px 0 0 var(--orange),
+        8px 0 0 var(--orange),
+        0 -8px 0 var(--orange),
+        0 8px 0 var(--orange),
+
+        560px -50px 0 var(--green),
+        552px -50px 0 var(--green),
+        568px -50px 0 var(--green),
+        560px -58px 0 var(--green),
+        560px -42px 0 var(--green);
+}
+
+/* on phones there is no room around the number: hide them */
+@media (max-width: 700px) {
+    .cd-stage::before,
+    .cd-stage::after {
+        display: none;
+    }
+}
+
+/* ---------- Gallery: sharp cards + colors behind the photos ---------- */
+
+/* the section ends in green, so it joins the green start of the wave below */
+.gallery {
+    background: var(--green);
+}
+
+/* the photo strip: top half pink, bottom half green.
+   The color change happens at 50%, which is the middle of the photos,
+   so the photos sit on top of it. */
+.marquee {
+    background: linear-gradient(to bottom, var(--pink) 50%, var(--green) 50%);
+    padding: 2.5rem 0;
+}
+
+/* sharp cards: no rounded corners anywhere */
+.gallery .photo-card,
+.gallery .photo-card img,
+.gallery .photo-card figcaption,
+.gallery .photo-missing {
+    border-radius: 0;
+}
+
+/* thick dark border and a hard shadow with no blur, like the buttons */
+.gallery .photo-card {
+    border: 3px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+.gallery .photo-card img {
+    border: 3px solid var(--ink);
+}
+
+/* =====================================================
+   COLOR PLAN: flat sections, clean edges, no gaps
+   ===================================================== */
+
+/* 1. Remove every gap between sections */
+.hero,
+.gallery,
+.wave,
+.band {
+    margin: 0;
+}
+.wave {
+    display: block;
+    line-height: 0;          /* removes the thin empty line under the drawing */
+    border: 0;
+}
+.wave svg {
+    display: block;
+    width: 100%;
+    height: 40px;
+}
+
+/* 2. Gallery: a dark line on top, green underneath */
+.gallery {
+    background: var(--green);
+    border-top: var(--line);
+    padding: 0 0 2rem;
+}
+
+/* 3. Colored sections */
+.band {
+    padding: 4rem 0;
+    border-top: var(--line);
+}
+.wave + .band {
+    border-top: 0;           /* the wave already draws its own line */
+}
+.band-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+.band-cream { background: var(--cream); color: var(--ink); }
+.band-sky   { background: var(--sky);   color: var(--ink); }
+.band-pink  { background: var(--pink);  color: var(--ink); }
+.band-green { background: var(--green); color: var(--cream); }
+
+/* titles: green on light sections, pink on the green one */
+.band-title {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--green);
+}
+.band-green .band-title {
+    color: var(--pink);
+}
+.band-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* 4. Color classes used on stickers, cards and chips */
+.c-orange { background: var(--orange); }
+.c-lime   { background: var(--lime); }
+.c-pink   { background: var(--pink); }
+.c-sky    { background: var(--sky); }
+.c-cream  { background: var(--cream); }
+
+/* 5. Small sticker labels ("Moments", "Who we are"...) */
+.sticker {
+    display: inline-block;
+    padding: .25em .8em;
+    border: var(--line);
+    color: var(--ink);
+    font: 400 .8rem 'Silkscreen', monospace;
+    text-transform: uppercase;
+    transform: rotate(-3deg);
+}
+
+/* 6. Gallery: star and "Moments" sticker sit on the pink area */
+.marquee {
+    position: relative;
+}
+.marquee > .star {
+    position: absolute;
+    top: .8rem;
+    left: 1.5rem;
+    z-index: 5;
+    color: var(--orange);
+}
+.marquee > .sticker {
+    position: absolute;
+    top: 2rem;
+    left: 7.5rem;
+    z-index: 5;
+}
+
+/* =====================================================
+   NEW PALETTE (Space Cadet / Slate / Tan / Coffee / Mortuum)
+   ===================================================== */
+:root {
+    --cadet:   #25344F;
+    --slate:   #617891;
+    --tan:     #D5B893;
+    --coffee:  #6F4D38;
+    --mortuum: #632024;
+
+    /* two colors I added: a very light tan for the page, and a dark text color */
+    --cream: #F1E7D8;
+    --ink:   #1B2436;
+
+    /* the old names now point to the new colors */
+    --green:  var(--cadet);
+    --orange: var(--mortuum);
+    --lime:   var(--tan);
+    --pink:   var(--tan);
+    --sky:    var(--slate);
+    --blue:   var(--slate);
+}
+
+/* ---------- Remove the wave and the extra lines ---------- */
+.wave {
+    display: none;
+}
+.gallery,
+.band {
+    border-top: 0;
+}
+
+/* ---------- Gallery: ONE flat color, no pink/green change ---------- */
+.marquee {
+    background: none;
+}
+.gallery {
+    background: var(--cadet);
+    padding-top: 2rem;
+}
+
+/* ---------- Section colors: only 3 colors, alternating ---------- */
+.band-sky   { background: var(--tan);   color: var(--ink); }    /* About */
+.band-cream { background: var(--cream); color: var(--ink); }    /* Objectives */
+.band-green { background: var(--cadet); color: var(--cream); }  /* Topics */
+.band-pink  { background: var(--tan);   color: var(--ink); }    /* Team */
+
+.band-title { color: var(--cadet); }
+.band-green .band-title { color: var(--tan); }
+
+/* ---------- Text on the dark red parts must be light ---------- */
+.btn { color: var(--cream); }
+.btn-cream { background: var(--cream); color: var(--ink); }
+.calendar .cal-day.is-main { color: var(--cream); }
+.gallery figcaption.c-orange { color: var(--cream); }
+
+
+/* =====================================================
+   PALETTE: 666B64 / C1D1CF / 748B91 / 636467 / 171F22
+   ===================================================== */
+:root {
+    --cadet:   #171F22;   /* near black */
+    --slate:   #748B91;   /* blue-grey */
+    --tan:     #C1D1CF;   /* light grey-green */
+    --coffee:  #666B64;   /* grey-olive */
+    --mortuum: #636467;   /* grey */
+
+    --cream: #C1D1CF;     /* page background */
+    --ink:   #171F22;     /* text and borders */
+
+    /* old names, now pointing to the new colors */
+    --green:  #171F22;
+    --orange: #748B91;
+    --lime:   #C1D1CF;
+    --pink:   #C1D1CF;
+    --sky:    #748B91;
+    --blue:   #748B91;
+}
+
+/* ---------- Gallery: same background as the home, no frames ---------- */
+.gallery {
+    background: var(--cream);
+    padding: 2rem 0;
+}
+.gallery .marquee {
+    background: none;
+}
+
+/* remove the frame, the border, the shadow and the white box */
+.gallery .photo-card {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    border-radius: 0;
+}
+.gallery .photo-card img {
+    border: 0;
+    border-radius: 0;
+}
+.gallery .photo-card figcaption {
+    background: none;
+    color: var(--ink);
+    padding: .4rem 0 0;
+    border: 0;
+}
+
+/* ---------- Sections: lighter, only 3 colors ---------- */
+.band-sky   { background: var(--slate);  color: var(--ink); }    /* About */
+.band-cream { background: var(--cream);  color: var(--ink); }    /* Objectives */
+.band-green { background: var(--coffee); color: var(--cream); }  /* Topics */
+.band-pink  { background: var(--slate);  color: var(--ink); }    /* Team */
+
+.band-title { color: var(--ink); }
+.band-green .band-title { color: var(--cream); }
+
+/* ---------- Buttons and calendar ---------- */
+.btn { color: var(--ink); }
+.btn-cream { background: var(--cream); color: var(--ink); }
+
+.calendar .cal-day { background: var(--slate); }
+.calendar .cal-day.is-main {
+    background: var(--ink);
+    color: var(--cream);
+}
+
+/* =====================================================
+   PALETTE: Arctic / Apres Ski / Slopes / Midnight / Mountainside
+   ===================================================== */
+:root {
+    --arctic:   #D3D1CE;
+    --apres:    #6C6D74;
+    --slopes:   #B3B7BA;
+    --midnight: #090F15;
+    --mountain: #262E36;
+
+    --cream: #D3D1CE;     /* page background */
+    --ink:   #090F15;     /* text and borders */
+
+    /* old names now point to the new colors */
+    --green:  #262E36;
+    --orange: #262E36;    /* buttons */
+    --lime:   #B3B7BA;
+    --pink:   #B3B7BA;
+    --sky:    #B3B7BA;
+    --blue:   #6C6D74;
+}
+
+/* ---------- Sections ---------- */
+.band-sky   { background: var(--slopes); color: var(--ink); }     /* About */
+.band-cream { background: var(--cream);  color: var(--ink); }     /* Objectives */
+.band-green { background: var(--apres);  color: var(--cream); }   /* Topics */
+.band-pink  { background: var(--slopes); color: var(--ink); }     /* Team */
+
+.band-title { color: var(--ink); }
+.band-green .band-title { color: var(--cream); }
+
+/* ---------- Buttons ---------- */
+.btn { color: var(--cream); }
+.btn-cream { background: var(--cream); color: var(--ink); }
+
+/* ---------- Calendar ---------- */
+.calendar .cal-day { background: var(--slopes); }
+.calendar .cal-day.is-main {
+    background: var(--mountain);
+    color: var(--cream);
+}
+
+
+/* =====================================================
+   PALETTE: Forest Green / Fresh Cream / Cloud White /
+            Sky Blue / Storm Cloud / Midnight
+   ===================================================== */
+:root {
+    --forest:   #5E6C5B;
+    --fresh:    #F4EFE6;
+    --cloud:    #FEFCF6;
+    --skyblue:  #D6E0E2;
+    --storm:    #686867;
+    --midnight: #162A2C;
+
+    --cream: #F4EFE6;     /* page background */
+    --ink:   #162A2C;     /* text and borders */
+
+    /* old names now point to the new colors */
+    --green:  #5E6C5B;
+    --orange: #5E6C5B;    /* buttons */
+    --lime:   #D6E0E2;
+    --pink:   #D6E0E2;
+    --sky:    #D6E0E2;
+    --blue:   #686867;
+}
+
+/* ---------- Sections: 3 colors, alternating ---------- */
+.band-sky   { background: var(--skyblue); color: var(--ink); }     /* About */
+.band-cream { background: var(--cream);   color: var(--ink); }     /* Objectives */
+.band-green { background: var(--forest);  color: var(--cloud); }   /* Topics */
+.band-pink  { background: var(--skyblue); color: var(--ink); }     /* Team */
+
+.band-title { color: var(--ink); }
+.band-green .band-title { color: var(--cloud); }
+
+/* ---------- Buttons ---------- */
+.btn { color: var(--cloud); }
+.btn-cream { background: var(--cloud); color: var(--ink); }
+
+/* ---------- Calendar ---------- */
+.calendar .cal-day { background: var(--skyblue); }
+.calendar .cal-day.is-main {
+    background: var(--forest);
+    color: var(--cloud);
+}
+
+/* ---------- Gallery: same background as the home ---------- */
+.gallery { background: var(--cream); }
+
+
+/* =====================================================
+   FIRST PALETTE (Urban Wild), restored
+   ===================================================== */
+:root {
+    --cream:  #F6F3EE;
+    --green:  #0A664B;
+    --orange: #FF6D24;
+    --lime:   #CDCD37;
+    --pink:   #F3CCE7;
+    --sky:    #B3D7E7;
+    --blue:   #1E88D8;
+    --ink:    #2A1B1B;
+}
+
+/* ---------- Sections ---------- */
+.band-sky   { background: var(--sky);   color: var(--ink); }     /* About */
+.band-cream { background: var(--cream); color: var(--ink); }     /* Objectives */
+.band-green { background: var(--green); color: var(--cream); }   /* Topics */
+.band-pink  { background: var(--pink);  color: var(--ink); }     /* Team */
+
+.band-title { color: var(--green); }
+.band-green .band-title { color: var(--pink); }
+
+/* ---------- Buttons ---------- */
+.btn { color: var(--ink); }
+.btn-cream { background: var(--cream); color: var(--ink); }
+
+/* ---------- Calendar ---------- */
+.calendar .cal-day { background: var(--sky); }
+.calendar .cal-day.is-main {
+    background: var(--orange);
+    color: var(--ink);
+}
+
+/* ---------- Gallery: same background as the home ---------- */
+.gallery { background: var(--cream); }
+.gallery figcaption.c-orange { color: var(--ink); }
+
+
+/* =====================================================
+   FINAL TOUCHES
+   ===================================================== */
+
+/* 1. "Constantine" tag: smaller (was .35em) */
+.loc-tag {
+    font-size: .27em;
+}
+
+/* 2. Gallery photos: a bit bigger */
+.gallery .photo-card img {
+    width: 310px;      /* change these two numbers to resize the photos */
+    height: 390px;
+    object-fit: cover; /* crops the photo to fill the box, no stretching */
+}
+
+/* 3. Topics: one single color, always readable */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.chips .chip {
+    padding: .5rem 1rem;
+    background: var(--cream);
+    color: var(--ink);
+    border: var(--line);
+    font-weight: 700;
+}
+
+/* 4. Organizing team: photo grid */
+.people-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+}
+.person-photo {
+    aspect-ratio: 1;           /* always a square */
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: var(--line);
+}
+.person-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.person-initials {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+}
+.person h3 {
+    margin: .8rem 0 .2rem;
+    font-size: 1.1rem;
+}
+.person-role,
+.person-inst {
+    margin: 0;
+    font-size: .9rem;
+}
+
+/* ---------- Gallery: smaller photos, no overlap, no star ---------- */
+.gallery .photo-card {
+    width: 270px;          /* the card and the photo now have the same size */
+    flex: none;
+    margin-right: 0.5rem;  /* space between photos */
+}
+.gallery .photo-card img {
+    width: 270px;          /* change these two numbers to resize the photos */
+    height: 340px;
+}
+
+/* remove the star next to "Moments" */
+.marquee > .star {
+    display: none;
+}
+
+/* move "Moments" to the left corner, since the star is gone */
+.marquee > .sticker {
+    left: 1.5rem;
+}
+
+
+/* =====================================================
+   ABOUT + OBJECTIVES
+   ===================================================== */
+
+/* ---------- About: text on the left, a card on the right ---------- */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+.lead {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+/* the "Context" card: sharp, with a hard shadow like the buttons */
+.note-card {
+    padding: 1.5rem;
+    background: var(--cream);
+    border: var(--line);
+    box-shadow: 6px 6px 0 var(--ink);
+    transform: rotate(1.5deg);
+}
+.note-card h3 {
+    margin: 0 0 .6rem;
+    font-size: 1.3rem;
+    color: var(--green);
+}
+.note-card p {
+    margin: 0;
+}
+
+/* ---------- Objectives: a grid of numbered cards ---------- */
+.goal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+.goal-card {
+    padding: 1.2rem 1.2rem 1.5rem;
+    border: var(--line);
+    box-shadow: 6px 6px 0 var(--ink);
+    color: var(--ink);
+}
+.goal-card:nth-child(odd)  { transform: rotate(-1.2deg); }
+.goal-card:nth-child(even) { transform: rotate(1.2deg); }
+
+.goal-num {
+    display: block;
+    margin-bottom: .6rem;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1;
+}
+.goal-card p {
+    margin: 0;
+    font-weight: 500;
+}
+
+/* "Who is it for?" box under the cards */
+.audience-note {
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    background: var(--cream);
+    border: var(--line);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+.audience-note h3 {
+    margin: 0 0 .5rem;
+    font-size: 1.3rem;
+    color: var(--green);
+}
+.audience-note p {
+    margin: 0;
+}
+
+/* phones: put the About card under the text */
+@media (max-width: 700px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================================
+   FOOTER SOCIAL ICONS
+   ===================================================== */
+.footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.social {
+    display: block;
+    width: 38px;
+    height: 38px;
+    color: var(--cream);
+    transition: transform .15s, color .15s;
+}
+.social svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.social:hover {
+    color: var(--orange);
+    transform: translateY(-3px);
+}
+
+/* =====================================================
+   PHONES
+   ===================================================== */
+@media (max-width: 700px) {
+    .hero-title { font-size: 1.6rem; }
+
+    /* countdown */
+    .cd-days svg { height: 100px; }
+    .hourglass   { width: 32px; height: 40px; }
+
+    /* calendar: smaller text so 5 cards fit */
+    .calendar .cal-head    { font-size: .6rem; }
+    .calendar .cal-num     { font-size: 1.6rem; }
+    .calendar .is-main .cal-num { font-size: 1.6rem; }
+    .calendar .cal-month,
+    .calendar .cal-talks   { font-size: .55rem; }
+
+    /* gallery */
+    .gallery .photo-card,
+    .gallery .photo-card img { width: 200px; }
+    .gallery .photo-card img { height: 260px; }
+
+    /* sections */
+    .band { padding: 2.5rem 0; }
+    .band-title { font-size: 1.6rem; }
+}
+
+/* ---------- Footer social icons: fixed size ---------- */
+.footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.footer-social .social {
+    display: block;
+    width: 38px;
+    height: 38px;
+    color: var(--cream);
+}
+.footer-social svg {
+    display: block;
+    width: 38px;
+    height: 38px;
+}
+.footer-social .social:hover {
+    color: var(--orange);
+}
+
+/* ---------- Calendar: bigger day names on the conference days ---------- */
+.calendar .is-main .cal-head {
+    font-size: 1.1rem;     /* the other days stay at .8rem */
+    padding: .5rem .2rem;
+}
+
+
+
+
+/* =====================================================
+   CIRCUIT CORNER: only once, in the top section
+   ===================================================== */
+.hero {
+    position: relative;
+    z-index: 0;
+    overflow: hidden;           /* the drawing never leaves the section */
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("../images/circuit-corner.png") left top / 1000px auto no-repeat;
+    opacity: .4;                /* transparency: lower = fainter */
+    pointer-events: none;
+}
+
+
+
+
+
+
+
+.speaker-photo {
+    width: 140px;
+    aspect-ratio: 1;
+    margin-bottom: .8rem;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--sky);
+    border: var(--line);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+.speaker-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.speaker-initials {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+}
