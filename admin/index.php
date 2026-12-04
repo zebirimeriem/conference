@@ -2,16 +2,35 @@
 $pageTitle = 'Home';
 $mainClass = 'home';
 require 'includes/header.php';
+require_once 'includes/decor.php';
+require_once 'includes/gallery_data.php';
 
 $conf = $pdo->query('SELECT * FROM conference_info LIMIT 1')->fetch();
 $team = $pdo->query('SELECT * FROM team_members ORDER BY id')->fetchAll();
 
 $startMoment = $conf['start_date'] . 'T09:00:00';
 
+// Turns a text into a list: one line = one item
 function textToList($text)
 {
     $lines = preg_split('/\r\n|\r|\n/', trim((string) $text));
     return array_filter(array_map('trim', $lines));
+}
+
+// Two letters for a team member without a photo ("Dr. Samir Belkacem" -> "SB")
+function initials($name)
+{
+    $out = '';
+    foreach (preg_split('/\s+/', trim((string) $name)) as $part) {
+        if (preg_match('/^(dr|prof|mr|ms|mrs)\.?$/i', $part)) {
+            continue;
+        }
+        $out .= mb_strtoupper(mb_substr($part, 0, 1));
+        if (mb_strlen($out) >= 2) {
+            break;
+        }
+    }
+    return $out;
 }
 
 // One card per conference day (maximum 7), with the number of talks
@@ -31,14 +50,18 @@ while ($cursor <= $last && count($days) < 7) {
     $cursor->modify('+1 day');
 }
 
-$cardColors = ['c-orange', 'c-lime', 'c-pink', 'c-sky'];
+$cardColors  = ['c-orange', 'c-lime', 'c-pink', 'c-sky'];
+$frameColors = ['c-orange', 'c-cream', 'c-lime', 'c-blue'];
+$chipColors  = ['c-orange', 'c-lime', 'c-pink', 'c-sky', 'c-cream'];
+$personColors = ['c-pink', 'c-sky', 'c-orange', 'c-cream'];
 ?>
 
+<!-- ================= HERO ================= -->
 <section class="hero">
 
-    <svg class="deco deco-1" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1C12.8 8 16 11.2 23 12C16 12.8 12.8 16 12 23C11.2 16 8 12.8 1 12C8 11.2 11.2 8 12 1Z"/></svg>
-    <svg class="deco deco-2" viewBox="0 0 100 100" aria-hidden="true"><polygon fill="currentColor" stroke="#2A1B1B" stroke-width="4" stroke-linejoin="round" points="50,2 59,28 84,12 74,38 98,46 74,56 88,82 62,72 56,98 44,74 20,92 28,64 2,54 26,44 12,18 38,30"/></svg>
-    <svg class="deco deco-3" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1C12.8 8 16 11.2 23 12C16 12.8 12.8 16 12 23C11.2 16 8 12.8 1 12C8 11.2 11.2 8 12 1Z"/></svg>
+    <?php echo sparkle('deco-1'); ?>
+    <?php echo burst('deco-2'); ?>
+    <?php echo sparkle('deco-3'); ?>
 
     <div class="hero-inner">
 
@@ -103,60 +126,137 @@ $cardColors = ['c-orange', 'c-lime', 'c-pink', 'c-sky'];
     </div>
 </section>
 
-<div class="container">
+<?php echo wave('cream', 'pink'); ?>
 
-    <section>
-        <h2>About the conference</h2>
-        <p><?php echo nl2br(htmlspecialchars($conf['description'])); ?></p>
-    </section>
+<!-- ================= GALLERY (moving strip) ================= -->
+<section class="band band-pink gallery-band">
+    <?php echo burst('deco-tl deco-orange'); ?>
+    <?php echo sparkle('deco-br deco-green'); ?>
 
-    <section>
-        <h2>Context</h2>
-        <p><?php echo nl2br(htmlspecialchars($conf['context'])); ?></p>
-    </section>
+    <div class="band-inner">
+        <p class="kicker">Gallery</p>
+        <h2 class="band-title">Moments</h2>
+    </div>
 
-    <section>
-        <h2>Objectives</h2>
-        <ul>
-            <?php foreach (textToList($conf['objectives']) as $item): ?>
-                <li><?php echo htmlspecialchars($item); ?></li>
-            <?php endforeach; ?>
-        </ul>
-    </section>
+    <div class="marquee">
+        <div class="marquee-track">
+            <?php for ($copy = 0; $copy < 2; $copy++): ?>
+                <?php foreach ($photos as $i => $photo): ?>
+                    <figure class="photo-card <?php echo $frameColors[$i % 4]; ?>"<?php echo $copy === 1 ? ' aria-hidden="true"' : ''; ?>>
+                        <?php if (file_exists(__DIR__ . '/assets/images/gallery/' . $photo['file'])): ?>
+                            <img src="assets/images/gallery/<?php echo htmlspecialchars($photo['file']); ?>"
+                                 alt="<?php echo htmlspecialchars($photo['caption']); ?>">
+                        <?php else: ?>
+                            <div class="photo-missing">Image missing</div>
+                        <?php endif; ?>
+                        <figcaption><?php echo htmlspecialchars($photo['caption']); ?></figcaption>
+                    </figure>
+                <?php endforeach; ?>
+            <?php endfor; ?>
+        </div>
+    </div>
 
-    <section>
-        <h2>Target audience</h2>
-        <p><?php echo nl2br(htmlspecialchars($conf['audience'])); ?></p>
-    </section>
+    <div class="band-inner" style="text-align:center">
+        <a class="btn" href="gallery.php">See all photos <span class="btn-arrow">&rarr;</span></a>
+    </div>
+</section>
 
-    <section>
-        <h2>Topics</h2>
-        <ul>
-            <?php foreach (textToList($conf['topics']) as $item): ?>
-                <li><?php echo htmlspecialchars($item); ?></li>
-            <?php endforeach; ?>
-        </ul>
-    </section>
+<?php echo wave('pink', 'green'); ?>
 
-    <section>
-        <h2>Organizing team</h2>
-        <div class="team-grid">
-            <?php foreach ($team as $member): ?>
-                <article class="team-card">
-                    <?php if (!empty($member['photo'])): ?>
-                        <img src="<?php echo htmlspecialchars($member['photo']); ?>"
-                             alt="Photo of <?php echo htmlspecialchars($member['full_name']); ?>">
-                    <?php else: ?>
-                        <div class="team-placeholder">&#128100;</div>
-                    <?php endif; ?>
-                    <h3><?php echo htmlspecialchars($member['full_name']); ?></h3>
-                    <p class="team-role"><?php echo htmlspecialchars($member['role']); ?></p>
-                    <p><?php echo htmlspecialchars($member['institution']); ?></p>
+<!-- ================= ABOUT (green) ================= -->
+<section class="band band-green">
+    <?php echo sparkle('deco-tr deco-lime'); ?>
+
+    <div class="band-inner about-grid">
+        <div>
+            <p class="kicker">About</p>
+            <h2 class="band-title">About the conference</h2>
+            <p class="lead"><?php echo nl2br(htmlspecialchars($conf['description'])); ?></p>
+        </div>
+
+        <aside class="note-card">
+            <h3>Context</h3>
+            <p><?php echo nl2br(htmlspecialchars($conf['context'])); ?></p>
+        </aside>
+    </div>
+</section>
+
+<?php echo wave('green', 'sky'); ?>
+
+<!-- ================= OBJECTIVES + AUDIENCE (sky) ================= -->
+<section class="band band-sky">
+    <?php echo sparkle('deco-tl deco-orange'); ?>
+
+    <div class="band-inner">
+        <p class="kicker">Why join</p>
+        <h2 class="band-title">Objectives</h2>
+
+        <div class="goal-grid">
+            <?php $n = 0; foreach (textToList($conf['objectives']) as $item): ?>
+                <article class="goal-card <?php echo ['c-pink', 'c-lime', 'c-orange'][$n % 3]; ?>">
+                    <span class="goal-num"><?php echo ++$n; ?></span>
+                    <p><?php echo htmlspecialchars($item); ?></p>
                 </article>
             <?php endforeach; ?>
         </div>
-    </section>
 
-</div>
+        <div class="audience-note">
+            <?php echo burst('deco-inline deco-orange'); ?>
+            <h3>Who is it for?</h3>
+            <p><?php echo nl2br(htmlspecialchars($conf['audience'])); ?></p>
+        </div>
+    </div>
+</section>
+
+<?php echo wave('sky', 'cream'); ?>
+
+<!-- ================= TOPICS (cream) ================= -->
+<section class="band band-cream">
+    <?php echo sparkle('deco-tr deco-blue'); ?>
+
+    <div class="band-inner">
+        <p class="kicker">On the program</p>
+        <h2 class="band-title">Topics</h2>
+
+        <ul class="chips">
+            <?php $n = 0; foreach (textToList($conf['topics']) as $item): ?>
+                <li class="chip <?php echo $chipColors[$n++ % 5]; ?>"><?php echo htmlspecialchars($item); ?></li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+</section>
+
+<?php echo wave('cream', 'lime'); ?>
+
+<!-- ================= TEAM (lime) ================= -->
+<section class="band band-lime">
+    <?php echo burst('deco-tr deco-pink'); ?>
+    <?php echo sparkle('deco-bl deco-green'); ?>
+
+    <div class="band-inner">
+        <p class="kicker">The people behind it</p>
+        <h2 class="band-title">Organizing team</h2>
+
+        <div class="people-grid">
+            <?php foreach ($team as $i => $member): ?>
+                <article class="person">
+                    <div class="person-photo <?php echo $personColors[$i % 4]; ?>">
+                        <?php if (!empty($member['photo'])): ?>
+                            <img src="<?php echo htmlspecialchars($member['photo']); ?>"
+                                 alt="Photo of <?php echo htmlspecialchars($member['full_name']); ?>">
+                        <?php else: ?>
+                            <span class="person-initials"><?php echo htmlspecialchars(initials($member['full_name'])); ?></span>
+                        <?php endif; ?>
+                    </div>
+                    <h3><?php echo htmlspecialchars($member['full_name']); ?></h3>
+                    <p class="person-role"><?php echo htmlspecialchars($member['role']); ?></p>
+                    <p class="person-inst"><?php echo htmlspecialchars($member['institution']); ?></p>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
+<?php echo wave('lime', 'ink'); ?>
 
 <?php require 'includes/footer.php'; ?>

@@ -299,3 +299,232 @@ main.home { max-width: none; padding: 0; }
 @media (prefers-reduced-motion: reduce) {
     .day-card, .deco, .hourglass, .sand { animation: none; }
 }
+
+
+/* ---------- 7. Bands, waves, stickers ---------- */
+.band {
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 0;
+    margin-bottom: 0;
+}
+.band-inner {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+.band-cream { background: var(--cream); }
+.band-pink  { background: var(--pink); }
+.band-green { background: var(--green); color: var(--cream); }
+.band-sky   { background: var(--sky); }
+.band-lime  { background: var(--lime); }
+
+.band-title {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin: 0 0 1rem;
+    color: var(--green);
+}
+.band-green .band-title { color: var(--pink); }
+.band-lime  .band-title { color: var(--ink); }
+
+.kicker {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-size: 1.1rem;
+    margin: 0 0 .3rem;
+}
+
+.wave { height: 40px; line-height: 0; margin: -1px 0; }
+.wave svg { display: block; width: 100%; height: 100%; }
+
+/* sticker positions and colors (the base .deco is in the hero part) */
+.deco-tr { top: 1.5rem;    right: 5%; }
+.deco-tl { top: 1.5rem;    left: 5%;  }
+.deco-br { bottom: 1.5rem; right: 5%; }
+.deco-bl { bottom: 1.5rem; left: 5%;  }
+.deco-orange { color: var(--orange); }
+.deco-lime   { color: var(--lime); }
+.deco-pink   { color: var(--pink); }
+.deco-green  { color: var(--green); }
+.deco-blue   { color: var(--blue); }
+
+.c-cream { --c: var(--cream); }
+.c-blue  { --c: var(--blue); }
+
+/* ---------- Gallery strip ---------- */
+.marquee {
+    overflow: hidden;
+    padding: 1rem 0 2rem;
+}
+.marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+}
+.photo-card {
+    flex: 0 0 auto;
+    width: 230px;
+    margin: 0 1.5rem 0 0;   /* margin, not gap: keeps the loop exact */
+    padding: .6rem .6rem .5rem;
+    background: var(--c);
+    border: var(--line);
+    border-radius: 12px;
+    box-shadow: 5px 5px 0 var(--ink);
+}
+.photo-card:nth-child(odd)  { transform: rotate(-3deg) translateY(8px); }
+.photo-card:nth-child(even) { transform: rotate(2.5deg) translateY(-8px); }
+.photo-card img,
+.photo-missing {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+}
+.photo-missing {
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, .55);
+    font-weight: 700;
+}
+.photo-card figcaption {
+    padding-top: .5rem;
+    font-weight: 700;
+    font-size: .9rem;
+}
+
+/* ---------- About ---------- */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+}
+.lead { font-size: 1.15rem; }
+.note-card {
+    background: var(--cream);
+    color: var(--ink);
+    border: var(--line);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 6px 6px 0 var(--pink);
+    transform: rotate(-1.5deg);
+}
+.note-card h3 { margin-top: 0; color: var(--orange); }
+@media (max-width: 800px) { .about-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Objectives ---------- */
+.goal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.5rem;
+    margin: 1.5rem 0 2.5rem;
+}
+.goal-card {
+    background: var(--c);
+    border: var(--line);
+    border-radius: 16px;
+    padding: 1.2rem;
+    box-shadow: 5px 5px 0 var(--ink);
+}
+.goal-card:nth-child(odd)  { transform: rotate(-1.5deg); }
+.goal-card:nth-child(even) { transform: rotate(1.5deg); }
+.goal-card p { margin: .3rem 0 0; font-weight: 500; }
+.goal-num {
+    display: inline-grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 50%;
+    font-family: var(--font-display);
+}
+
+.audience-note {
+    position: relative;
+    background: var(--cream);
+    border: var(--line);
+    border-radius: 16px;
+    padding: 1.5rem 1.5rem 1.5rem 6rem;
+    box-shadow: 5px 5px 0 var(--ink);
+}
+.audience-note h3 { margin: 0 0 .3rem; }
+.audience-note p  { margin: 0; }
+.deco-inline {
+    left: 1rem;
+    top: 50%;
+    translate: 0 -50%;
+    width: 64px;
+    height: 64px;
+    animation: none;
+}
+
+/* ---------- Topics ---------- */
+.chips {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.chip {
+    background: var(--c);
+    border: var(--line);
+    border-radius: 999px;
+    padding: .5rem 1.3rem;
+    font-weight: 700;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: translate .2s;
+}
+.chip:nth-child(odd)  { transform: rotate(-2deg); }
+.chip:nth-child(even) { transform: rotate(1.5deg); }
+.chip:hover           { translate: 0 -4px; }
+
+/* ---------- Team ---------- */
+.people-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1.8rem;
+    margin-top: 2rem;
+}
+.person {
+    background: var(--cream);
+    border: var(--line);
+    border-radius: 18px;
+    padding: .8rem .8rem 1.3rem;
+    text-align: center;
+    box-shadow: 6px 6px 0 var(--ink);
+    transition: transform .2s, translate .2s;
+}
+.person:nth-child(odd)  { transform: rotate(-2deg); }
+.person:nth-child(even) { transform: rotate(2deg); }
+.person:hover           { transform: rotate(0); translate: 0 -6px; }
+
+.person-photo {
+    height: 200px;
+    margin-bottom: .8rem;
+    background: var(--c);
+    border: var(--line);
+    border-radius: 100px 100px 12px 12px;   /* arch shape */
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+.person-photo img { width: 100%; height: 100%; object-fit: cover; }
+.person-initials  { font-family: var(--font-display); font-size: 3.5rem; }
+.person h3        { font-size: 1.05rem; margin: .2rem 0; }
+.person-role {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 999px;
+    padding: .1rem .9rem;
+    font-size: .85rem;
+    font-weight: 700;
+    margin: .2rem 0 .5rem;
+}
+.person-inst { margin: 0; font-size: .9rem; }

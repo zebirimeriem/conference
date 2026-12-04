@@ -2,14 +2,7 @@
 $pageTitle = 'Gallery';
 require 'includes/header.php';
 
-$photos = [
-    ['file' => 'photo1.jpg', 'caption' => 'Opening ceremony'],
-    ['file' => 'photo2.jpg', 'caption' => 'Keynote talk'],
-    ['file' => 'photo3.jpg', 'caption' => 'Panel discussion'],
-    ['file' => 'photo4.jpg', 'caption' => 'Networking break'],
-    ['file' => 'photo5.jpg', 'caption' => 'Workshop session'],
-    ['file' => 'photo6.jpg', 'caption' => 'Closing remarks'],
-];
+require_once __DIR__ . '/includes/gallery_data.php';
 ?>
 
 <h1>Gallery</h1>

@@ -41,6 +41,46 @@ $(document).ready(function () {
         setInterval(updateCountdown, 1000);
     }
 
+
+        // Gallery strip: moves sideways, slows down when the mouse is over it
+    var $marquee = $('.marquee');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if ($marquee.length > 0 && !reduceMotion) {
+        var $track      = $marquee.find('.marquee-track');
+        var normalSpeed = 70;   // pixels per second
+        var slowSpeed   = 15;
+        var speed       = normalSpeed;
+        var targetSpeed = normalSpeed;
+        var position    = 0;
+        var lastTime    = null;
+
+        $marquee.on('mouseenter', function () { targetSpeed = slowSpeed; });
+        $marquee.on('mouseleave', function () { targetSpeed = normalSpeed; });
+
+        function moveMarquee(time) {
+            if (lastTime === null) { lastTime = time; }
+            var delta = (time - lastTime) / 1000;
+            lastTime = time;
+
+            // ease toward the target speed instead of changing it suddenly
+            speed += (targetSpeed - speed) * Math.min(delta * 5, 1);
+
+            // the track holds the photos twice: when the first half has
+            // left the screen, jump back by exactly half its width
+            var half = $track[0].scrollWidth / 2;
+            position -= speed * delta;
+            if (position <= -half) { position += half; }
+
+            $track.css('transform', 'translateX(' + position + 'px)');
+            requestAnimationFrame(moveMarquee);
+        }
+
+        requestAnimationFrame(moveMarquee);
+    } else if ($marquee.length > 0) {
+        $marquee.css('overflow-x', 'auto');   // no animation: let the visitor scroll
+    }
+
     // Registration form
     var $form = $('#register-form');
 
