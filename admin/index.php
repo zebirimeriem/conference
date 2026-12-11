@@ -16,6 +16,8 @@ $pending   = (int) ($counts['pending'] ?? 0);
 $rejected  = (int) ($counts['rejected'] ?? 0);
 $total     = $confirmed + $pending + $rejected;
 $remaining = max(0, $capacity - ($confirmed + $pending));
+// How many contact messages are not read yet
+$newMessages = (int) $pdo->query('SELECT COUNT(*) FROM messages_contact WHERE is_read = 0')->fetchColumn();
 
 $latest = $pdo->query(
     'SELECT id, last_name, first_name, category, status, registered_at
@@ -36,6 +38,7 @@ require '../includes/admin_header.php';
     <div class="stat"><span class="stat-number"><?php echo $pending; ?></span>Pending</div>
     <div class="stat"><span class="stat-number"><?php echo $rejected; ?></span>Rejected</div>
     <div class="stat"><span class="stat-number"><?php echo $remaining; ?> / <?php echo $capacity; ?></span>Places remaining</div>
+    <a class="stat" href="messages.php" style="text-decoration:none; color:inherit;"><span class="stat-number"><?php echo $newMessages; ?></span>New messages</a>
 </div>
 
 <h2>Latest registrations</h2>
